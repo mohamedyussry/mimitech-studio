@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو رقمي — لا تكرر، كن فريدًا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Header with mix-blend-mode: difference -->
+  <header class="bar" id="topbar">
+    <a href="#hero" class="bar__brand" aria-label="الرئيسية">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">mimitech.studio</span>
+    </a>
+
+    <div class="bar__tools">
+      <button class="tool-btn" id="themeToggle" type="button" aria-label="تبديل المظهر">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+        </svg>
+      </button>
+      <button class="tool-btn mono" id="langToggle" type="button">EN</button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="fullMenu">
+        <span class="menu-btn__label" data-ar="القائمة" data-en="MENU">القائمة</span>
+        <span class="menu-btn__lines" aria-hidden="true">
+          <span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Menu Overlay -->
+  <nav class="mn" id="fullMenu" aria-hidden="true">
+    <div class="mn__grid">
+      <ul class="mn__links">
+        <li><a href="#services" class="mn__link"><span class="mono">01</span><span class="disp" data-ar="خدماتنا" data-en="Services">خدماتنا</span></a></li>
+        <li><a href="#wk" class="mn__link"><span class="mono">02</span><span class="disp" data-ar="أعمالنا" data-en="Work">أعمالنا</span></a></li>
+        <li><a href="#crowd" class="mn__link"><span class="mono">03</span><span class="disp" data-ar="عملاؤنا" data-en="Clients">عملاؤنا</span></a></li>
+        <li><a href="#say" class="mn__link"><span class="mono">04</span><span class="disp" data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</span></a></li>
+        <li><a href="#ask" class="mn__link"><span class="mono">05</span><span class="disp" data-ar="ابدأ مشروعك" data-en="Start Project">ابدأ مشروعك</span></a></li>
+      </ul>
+      <div class="mn__side">
+        <p class="mono mn__eyebrow" data-ar="تواصل مباشر" data-en="DIRECT CONTACT">تواصل مباشر</p>
+        <a href="https://wa.me/966500000000" target="_blank" rel="noopener" class="mn__contact">WhatsApp ↗</a>
+        <a href="tel:+966500000000" class="mn__contact mono"><bdi>+966 50 000 0000</bdi></a>
+        <a href="mailto:hello@studio.example" class="mn__contact mono">hello@studio.example</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. HERO (Sticky 2-Act Stage) -->
+    <section class="hero" id="hero">
+      <div class="hero__pin">
+        <!-- Act 1: Dark Stage -->
+        <div class="hero__act hero__act--dark">
+          <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+          <div class="hero__content">
+            <span class="mono tag" data-ar="استوديو تصميم وتطوير رقمي" data-en="DIGITAL DESIGN & DEV STUDIO">استوديو تصميم وتطوير رقمي</span>
+            <h1 class="disp hero__title" data-ar="لا تكرر، كن فريدًا." data-en="Don’t Repeat. Be Unique.">لا تكرر، كن فريدًا.</h1>
+            <p class="hero__sub" data-ar="نصمم مواقع ومنصات وتطبيقات عالية التباين، سريعة، ومصممة لتُرى وسط الزحام." data-en="We craft high-contrast websites, platforms, and apps built to stand out in the crowd.">نصمم مواقع ومنصات وتطبيقات عالية التباين، سريعة، ومصممة لتُرى وسط الزحام.</p>
+            <div class="hero__cta-row">
+              <a href="#ask" class="btn-primary" data-ar="ابدأ مشروعك" data-en="Start your project">ابدأ مشروعك</a>
+              <a href="#wk" class="btn-ghost" data-ar="شاهد أعمالنا ↓" data-en="See our work ↓">شاهد أعمالنا ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 2: White Paper Halftone Reveal -->
+        <div class="hero__act hero__act--paper" id="heroPaper">
+          <div class="halftone-grid" aria-hidden="true"></div>
+          <div class="hero__manifesto">
+            <span class="mono tag" data-ar="01 / الفلسفة" data-en="01 / PHILOSOPHY">01 / الفلسفة</span>
+            <h2 class="disp hero__man-title" data-ar="في زحام الوجوه المتشابهة، نصنع الوجه الذي يُرى." data-en="In a crowd of identical dots, we build the face that gets seen.">في زحام الوجوه المتشابهة، نصنع الوجه الذي يُرى.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES (Sticky Split Screen + Wireframe Canvas) -->
+    <section class="srv" id="services">
+      <div class="srv__pin">
+        <div class="srv__list">
+          <span class="mono tag" data-ar="02 / خدماتنا" data-en="02 / SERVICES">02 / خدماتنا</span>
+          <div class="srv__items" id="srvItems">
+            <article class="sv on" data-srv="0">
+              <div class="sv__head">
+                <span class="mono sv__num">01</span>
+                <h3 class="disp sv__title" data-ar="المواقع التعريفية" data-en="Websites">المواقع التعريفية</h3>
+                <span class="sv__arrow">←</span>
+              </div>
+              <p class="sv__desc" data-ar="مواقع تحريرية سريعة بهوية بصرية حادة وتجربة تمرير مدروسة." data-en="Fast editorial websites with sharp visual identity and choreographed scroll.">مواقع تحريرية سريعة بهوية بصرية حادة وتجربة تمرير مدروسة.</p>
+            </article>
+            <article class="sv" data-srv="1">
+              <div class="sv__head">
+                <span class="mono sv__num">02</span>
+                <h3 class="disp sv__title" data-ar="تطبيقات الجوال" data-en="Mobile Apps">تطبيقات الجوال</h3>
+                <span class="sv__arrow">←</span>
+              </div>
+              <p class="sv__desc" data-ar="تطبيقات iOS و Android بتجربة مستخدم سلسة وأداء أصلي." data-en="Native-feel iOS & Android apps engineered for clarity and speed.">تطبيقات iOS و Android بتجربة مستخدم سلسة وأداء أصلي.</p>
+            </article>
+            <article class="sv" data-srv="2">
+              <div class="sv__head">
+                <span class="mono sv__num">03</span>
+                <h3 class="disp sv__title" data-ar="أنظمة ومنصات SaaS" data-en="SaaS Platforms">أنظمة ومنصات SaaS</h3>
+                <span class="sv__arrow">←</span>
+              </div>
+              <p class="sv__desc" data-ar="لوحات تحكم ومنصات سحابية قابلة للتوسع وبنية برمجية نظيفة." data-en="Scalable cloud dashboards and clean multi-tenant architectures.">لوحات تحكم ومنصات سحابية قابلة للتوسع وبنية برمجية نظيفة.</p>
+            </article>
+            <article class="sv" data-srv="3">
+              <div class="sv__head">
+                <span class="mono sv__num">04</span>
+                <h3 class="disp sv__title" data-ar="المتاجر الإلكترونية" data-en="E-Commerce">المتاجر الإلكترونية</h3>
+                <span class="sv__arrow">←</span>
+              </div>
+              <p class="sv__desc" data-ar="متاجر مخصصة مصممة لرفع معدل التحويل وسرعة إتمام الطلب." data-en="Custom storefronts built for conversion and effortless checkout.">متاجر مخصصة مصممة لرفع معدل التحويل وسرعة إتمام الطلب.</p>
+            </article>
+            <article class="sv" data-srv="4">
+              <div class="sv__head">
+                <span class="mono sv__num">05</span>
+                <h3 class="disp sv__title" data-ar="التسويق الإلكتروني" data-en="Digital Marketing">التسويق الإلكتروني</h3>
+                <span class="sv__arrow">←</span>
+              </div>
+              <p class="sv__desc" data-ar="أنظمة تصميم متكاملة، شعارات، وخطوط تعكس تفرد علامتك." data-en="Complete design systems, marks, and typography that own their space.">أنظمة تصميم متكاملة، شعارات، وخطوط تعكس تفرد علامتك.</p>
+            </article>
+          </div>
+        </div>
+        <div class="srv__visual">
+          <canvas id="srvCanvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED WORK (Horizontal Scroll Showcase) -->
+    <section class="wk" id="wk">
+      <div class="wk__pin">
+        <div class="wk__top">
+          <div>
+            <span class="mono tag" data-ar="03 / أعمال مختارة" data-en="03 / SELECTED WORK">03 / أعمال مختارة</span>
+            <h2 class="disp wk__heading" data-ar="أعمال تتحدث عن نفسها." data-en="Work that speaks.">أعمال تتحدث عن نفسها.</h2>
+          </div>
+          <div class="mono wk__counter" id="wkCounter">01 / 05</div>
+        </div>
+
+        <div class="wk__track" id="wkTrack">
+          <article class="wk__card">
+            <div class="wk__browser">
+              <div class="wk__dots"><span></span><span></span><span></span></div>
+              <div class="wk__screen wk__screen--1"><span>MABANI</span></div>
+            </div>
+            <div class="wk__meta">
+              <span class="mono">01 · REAL ESTATE</span>
+              <h3 class="disp" data-ar="مباني العقارية" data-en="Mabani Real Estate">مباني العقارية</h3>
+              <p data-ar="منصة عقارية تفاعلية لاستعراض المشاريع السكنية." data-en="Interactive property showcase for residential developments.">منصة عقارية تفاعلية لاستعراض المشاريع السكنية.</p>
+            </div>
+          </article>
+
+          <article class="wk__card">
+            <div class="wk__browser">
+              <div class="wk__dots"><span></span><span></span><span></span></div>
+              <div class="wk__screen wk__screen--2"><span>NADD</span></div>
+            </div>
+            <div class="wk__meta">
+              <span class="mono">02 · E-COMMERCE</span>
+              <h3 class="disp" data-ar="ند للعطور" data-en="Nadd Perfumes">ند للعطور</h3>
+              <p data-ar="متجر فاخر بتجربة تصفح سينمائية." data-en="Luxury fragrance storefront with editorial pacing.">متجر فاخر بتجربة تصفح سينمائية.</p>
+            </div>
+          </article>
+
+          <article class="wk__card">
+            <div class="wk__browser">
+              <div class="wk__dots"><span></span><span></span><span></span></div>
+              <div class="wk__screen wk__screen--3"><span>SEU</span></div>
+            </div>
+            <div class="wk__meta">
+              <span class="mono">03 · EDUCATION</span>
+              <h3 class="disp" data-ar="بوابة التعليم الذكي" data-en="Smart Edu Portal">بوابة التعليم الذكي</h3>
+              <p data-ar="نظام إدارة تعلم متكامل للجامعات." data-en="Unified learning management platform for universities.">نظام إدارة تعلم متكامل للجامعات.</p>
+            </div>
+          </article>
+
+          <article class="wk__card">
+            <div class="wk__browser">
+              <div class="wk__dots"><span></span><span></span><span></span></div>
+              <div class="wk__screen wk__screen--4"><span>DALAMIN</span></div>
+            </div>
+            <div class="wk__meta">
+              <span class="mono">04 · SAAS</span>
+              <h3 class="disp" data-ar="منصة دلامين" data-en="Dalamin SaaS">منصة دلامين</h3>
+              <p data-ar="لوحة تحكم لإدارة العمليات اللوجستية." data-en="Real-time logistics operations dashboard.">لوحة تحكم لإدارة العمليات اللوجستية.</p>
+            </div>
+          </article>
+
+          <article class="wk__card wk__card--end">
+            <div class="wk__end-inner">
+              <span class="mono">+400</span>
+              <h3 class="disp" data-ar="موقع ومتجر ومنصة" data-en="Websites, Stores & Apps">موقع ومتجر ومنصة</h3>
+              <a href="#ask" class="btn-primary" data-ar="ابدأ مشروعك الآن" data-en="Start your project">ابدأ مشروعك الآن</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="wk__progress"><span id="wkProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- 4. CLIENTS MARQUEE -->
+    <section class="crowd" id="crowd">
+      <div class="crowd__head">
+        <span class="mono tag" data-ar="04 / شركاء النجاح" data-en="04 / CLIENTS">04 / شركاء النجاح</span>
+        <h2 class="disp" data-ar="عملاء اختاروا ألا يتكرروا." data-en="Clients who chose not to repeat.">عملاء اختاروا ألا يتكرروا.</h2>
+      </div>
+      <div class="marquee-wrap">
+        <div class="marquee-row">
+          <div class="marquee-track">
+            <span class="logo-pill">MABANI</span><span class="logo-pill">NADD</span><span class="logo-pill">DALAMIN</span><span class="logo-pill">ARABIA</span><span class="logo-pill">VORTEX</span><span class="logo-pill">KINETIC</span>
+            <span class="logo-pill">MABANI</span><span class="logo-pill">NADD</span><span class="logo-pill">DALAMIN</span><span class="logo-pill">ARABIA</span><span class="logo-pill">VORTEX</span><span class="logo-pill">KINETIC</span>
+          </div>
+        </div>
+        <div class="marquee-row marquee-row--rev">
+          <div class="marquee-track">
+            <span class="logo-pill">ALFA</span><span class="logo-pill">NEXUS</span><span class="logo-pill">QIMMA</span><span class="logo-pill">ORBIT</span><span class="logo-pill">SOLARIS</span><span class="logo-pill">MONO</span>
+            <span class="logo-pill">ALFA</span><span class="logo-pill">NEXUS</span><span class="logo-pill">QIMMA</span><span class="logo-pill">ORBIT</span><span class="logo-pill">SOLARIS</span><span class="logo-pill">MONO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TESTIMONIALS (Dual Vertical Marquee + Pause Toggle) -->
+    <section class="say" id="say">
+      <div class="say__grid">
+        <div class="say__info">
+          <span class="mono tag" data-ar="05 / شهادات" data-en="05 / TESTIMONIALS">05 / شهادات</span>
+          <h2 class="disp" data-ar="رسائل من عملائنا." data-en="Notes from clients.">رسائل من عملائنا.</h2>
+          <p class="say__sub" data-ar="شراكات طويلة الأمد مبنية على الجودة والالتزام." data-en="Long-term partnerships built on craft and delivery.">شراكات طويلة الأمد مبنية على الجودة والالتزام.</p>
+          <button type="button" class="btn-ghost mono" id="pauseMarquee" data-ar="إيقاف الحركة" data-en="Pause motion">إيقاف الحركة</button>
+        </div>
+
+        <div class="say__cols" id="sayCols">
+          <div class="say__col say__col--up">
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#2563eb">أ</span><strong>أحمد العتيبي</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="تجربة استثنائية من البداية حتى الإطلاق. الموقع أسرع بـ 3 مرات من السابق." data-en="Exceptional experience from brief to launch. 3x faster than our old site.">تجربة استثنائية من البداية حتى الإطلاق. الموقع أسرع بـ 3 مرات من السابق.</p>
+            </div>
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#059669">س</span><strong>سارة المنصور</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="التصميم جعل علامتنا التجارية تبدو مختلفة تماماً عن المنافسين." data-en="The design made our brand stand out completely from competitors.">التصميم جعل علامتنا التجارية تبدو مختلفة تماماً عن المنافسين.</p>
+            </div>
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#2563eb">أ</span><strong>أحمد العتيبي</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="تجربة استثنائية من البداية حتى الإطلاق. الموقع أسرع بـ 3 مرات من السابق." data-en="Exceptional experience from brief to launch. 3x faster than our old site.">تجربة استثنائية من البداية حتى الإطلاق. الموقع أسرع بـ 3 مرات من السابق.</p>
+            </div>
+          </div>
+
+          <div class="say__col say__col--down">
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#d97706">خ</span><strong>خالد الدوسري</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="فريق يفهم التفاصيل الدقيقة ويحول الأفكار المعقدة لواجهات بسيطة." data-en="A team that understands nuance and turns complex flows into clean UI.">فريق يفهم التفاصيل الدقيقة ويحول الأفكار المعقدة لواجهات بسيطة.</p>
+            </div>
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#7c3aed">ن</span><strong>نورة القحطاني</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="التزام تام بالمواعيد وجودة كود ممتازة." data-en="Rock-solid timelines and clean, maintainable code.">التزام تام بالمواعيد وجودة كود ممتازة.</p>
+            </div>
+            <div class="say__card">
+              <div class="say__user"><span class="avatar" style="background:#d97706">خ</span><strong>خالد الدوسري</strong></div>
+              <div class="stars">★★★★★</div>
+              <p data-ar="فريق يفهم التفاصيل الدقيقة ويحول الأفكار المعقدة لواجهات بسيطة." data-en="A team that understands nuance and turns complex flows into clean UI.">فريق يفهم التفاصيل الدقيقة ويحول الأفكار المعقدة لواجهات بسيطة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 4-STEP INQUIRY WIZARD -->
+    <section class="ask" id="ask">
+      <div class="ask__grid">
+        <div class="ask__intro">
+          <span class="mono tag" data-ar="06 / ابدأ الآن" data-en="06 / START NOW">06 / ابدأ الآن</span>
+          <h2 class="disp" data-ar="احكِ لنا فكرتك." data-en="Tell us your idea.">احكِ لنا فكرتك.</h2>
+          <p data-ar="أجب عن 4 أسئلة سريعة لنجهز لك تصوراً واضحاً وعرض سعر مبدئي." data-en="Answer 4 quick questions and we’ll prepare a clear scope and estimate.">أجب عن 4 أسئلة سريعة لنجهز لك تصوراً واضحاً وعرض سعر مبدئي.</p>
+        </div>
+
+        <form class="wizard" id="wizardForm">
+          <div class="wizard__bar">
+            <span class="mono" id="wizardStepText">1 / 4</span>
+            <div class="wizard__progress"><span id="wizardProgress"></span></div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="wizard__step active" data-step="1">
+            <h3 class="disp" data-ar="ماذا تحتاج؟" data-en="What do you need?">ماذا تحتاج؟</h3>
+            <div class="chips-grid">
+              <label class="chip"><input type="radio" name="service" value="موقع إلكتروني" checked /><span>موقع إلكتروني</span></label>
+              <label class="chip"><input type="radio" name="service" value="متجر إلكتروني" /><span>متجر إلكتروني</span></label>
+              <label class="chip"><input type="radio" name="service" value="تطبيق جوال" /><span>تطبيق جوال</span></label>
+              <label class="chip"><input type="radio" name="service" value="منصة SaaS" /><span>منصة SaaS</span></label>
+              <label class="chip"><input type="radio" name="service" value="هوية بصرية" /><span>هوية بصرية</span></label>
+              <label class="chip"><input type="radio" name="service" value="موشن جرافيك" /><span>موشن جرافيك</span></label>
+            </div>
+            <div class="wizard__actions">
+              <button type="button" class="btn-primary next-step" data-ar="التالي ←" data-en="Next →">التالي ←</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wizard__step" data-step="2">
+            <h3 class="disp" data-ar="ما ميزانيتك التقريبية؟" data-en="Estimated budget?">ما ميزانيتك التقريبية؟</h3>
+            <div class="rows-grid">
+              <label class="row-opt"><input type="radio" name="budget" value="< 5K SAR" /><span>أقل من 5,000 ر.س</span></label>
+              <label class="row-opt"><input type="radio" name="budget" value="5K - 10K SAR" checked /><span>5,000 — 10,000 ر.س</span></label>
+              <label class="row-opt"><input type="radio" name="budget" value="> 10K SAR" /><span>أكثر من 10,000 ر.س</span></label>
+            </div>
+            <div class="wizard__actions">
+              <button type="button" class="btn-ghost prev-step" data-ar="السابق" data-en="Back">السابق</button>
+              <button type="button" class="btn-primary next-step" data-ar="التالي ←" data-en="Next →">التالي ←</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wizard__step" data-step="3">
+            <h3 class="disp" data-ar="حدّثنا عن مشروعك" data-en="Tell us about your project">حدّثنا عن مشروعك</h3>
+            <textarea name="brief" rows="4" placeholder="اكتب نبذة مختصرة عن الفكرة أو الأهداف..."></textarea>
+            <div class="wizard__actions">
+              <button type="button" class="btn-ghost prev-step" data-ar="السابق" data-en="Back">السابق</button>
+              <button type="button" class="btn-primary next-step" data-ar="التالي ←" data-en="Next →">التالي ←</button>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wizard__step" data-step="4">
+            <h3 class="disp" data-ar="كيف نتواصل معك؟" data-en="How should we reach you?">كيف نتواصل معك؟</h3>
+            <div class="inputs-grid">
+              <input type="text" name="name" placeholder="الاسم الكامل" required />
+              <input type="text" name="company" placeholder="اسم الشركة (اختياري)" />
+              <input type="tel" name="phone" placeholder="رقم الجوال / واتساب" required />
+              <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+            </div>
+            <div class="wizard__actions">
+              <button type="button" class="btn-ghost prev-step" data-ar="السابق" data-en="Back">السابق</button>
+              <button type="submit" class="btn-primary" data-ar="إرسال الطلب ✓" data-en="Send Request ✓">إرسال الطلب ✓</button>
+            </div>
+          </div>
+
+          <div class="wizard__success" id="wizardSuccess" hidden>
+            <h3 class="disp" data-ar="تم استلام طلبك بنجاح!" data-en="Request received!">تم استلام طلبك بنجاح!</h3>
+            <p data-ar="سيتواصل معك فريقنا خلال 24 ساعة." data-en="Our team will reach out within 24 hours.">سيتواصل معك فريقنا خلال 24 ساعة.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER WITH INTERACTIVE BRANCH TABS -->
+  <footer class="px-foot" id="colophon">
+    <div class="pf__top">
+      <h2 class="disp pf__big" data-ar="كن فريدًا." data-en="Be Unique.">كن فريدًا.</h2>
+      <p class="mono">Don’t Repeat .. Be Unique</p>
+    </div>
+    <div class="pf__bottom">
+      <div class="branches">
+        <div class="branch-tabs" role="tablist">
+          <button type="button" class="branch-tab active" data-branch="riyadh">الرياض</button>
+          <button type="button" class="branch-tab" data-branch="dubai">دبي</button>
+          <button type="button" class="branch-tab" data-branch="cairo">القاهرة</button>
+        </div>
+        <p class="mono branch-info" id="branchInfo">الرياض، حي العليا — +966 50 000 0000</p>
+      </div>
+      <div class="pf__links mono">
+        <a href="#services">خدماتنا</a>
+        <a href="#wk">أعمالنا</a>
+        <a href="#ask">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile 5-Tab Bottom Bar (< 1024px) -->
+  <nav class="mob-bar" aria-label="تنقل سريع">
+    <a href="#services">خدماتنا</a>
+    <a href="#wk">أعمالنا</a>
+    <a href="#ask" class="mob-bar__cta">+ ابدأ</a>
+    <a href="tel:+966500000000">اتصال</a>
+    <a href="https://wa.me/966500000000" target="_blank" rel="noopener">واتساب</a>
+  </nav>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
